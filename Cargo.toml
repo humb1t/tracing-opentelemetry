@@ -6,9 +6,9 @@ homepage = "https://github.com/tokio-rs/tracing-opentelemetry"
 repository = "https://github.com/tokio-rs/tracing-opentelemetry"
 readme = "README.md"
 categories = [
-    "development-tools::debugging",
-    "development-tools::profiling",
-    "asynchronous",
+  "development-tools::debugging",
+  "development-tools::profiling",
+  "asynchronous",
 ]
 keywords = ["tracing", "opentelemetry", "jaeger", "zipkin", "async"]
 license = "MIT"
@@ -21,19 +21,21 @@ default = ["tracing-log", "metrics"]
 metrics = ["opentelemetry/metrics", "opentelemetry_sdk/metrics", "smallvec"]
 
 [dependencies]
+tracing = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f", default-features = false, features = [
+  "std",
+] }
+tracing-subscriber = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f", default-features = false, features = [
+  "registry",
+  "std",
+] }
 opentelemetry = { version = "0.31.0", default-features = false, features = [
-    "trace",
+  "trace",
 ] }
 opentelemetry_sdk = { version = "0.31.0", default-features = false, features = [
-    "trace",
+  "trace",
 ] }
-tracing = { version = "0.1.35", default-features = false, features = ["std"] }
-tracing-core = "0.1.28"
-tracing-subscriber = { version = "0.3.0", default-features = false, features = [
-    "registry",
-    "std",
-] }
-tracing-log = { version = "0.2.0", default-features = false, optional = true }
+tracing-core = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f" }
+tracing-log = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f", default-features = false, optional = true }
 smallvec = { version = "1.0", optional = true }
 
 # Fix minimal-versions
@@ -41,33 +43,33 @@ lazy_static = { version = "1.0.2", optional = true }
 
 [dev-dependencies]
 criterion = { version = "0.5.1", default-features = false, features = [
-    "html_reports",
+  "html_reports",
 ] }
 opentelemetry = { version = "0.31.0", features = ["trace", "metrics"] }
 opentelemetry_sdk = { version = "0.31.0", default-features = false, features = [
-    "trace",
-    "rt-tokio",
-    "experimental_metrics_custom_reader",
-    "testing",
+  "trace",
+  "rt-tokio",
+  "experimental_metrics_custom_reader",
+  "testing",
 ] }
 opentelemetry-stdout = { version = "0.31.0", features = ["trace", "metrics"] }
 opentelemetry-otlp = { version = "0.31.0", features = [
-    "metrics",
-    "grpc-tonic",
+  "metrics",
+  "grpc-tonic",
 ] }
 opentelemetry-semantic-conventions = { version = "0.31.0", features = [
-    "semconv_experimental",
+  "semconv_experimental",
 ] }
 tokio = { version = "1", features = ["full"] }
-tracing = { version = "0.1.35", default-features = false, features = [
-    "std",
-    "attributes",
+tracing = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f", default-features = false, features = [
+  "std",
+  "attributes",
 ] }
-tracing-error = "0.2.0"
-tracing-subscriber = { version = "0.3.0", default-features = false, features = [
-    "registry",
-    "std",
-    "fmt",
+tracing-error = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f" }
+tracing-subscriber = { git = "ssh://git@github.com/humb1t/tracing.git", rev = "1a095ff3a704f30c4d1da0d21afab978616f7a7f", default-features = false, features = [
+  "registry",
+  "std",
+  "fmt",
 ] }
 
 [target.'cfg(not(target_os = "windows"))'.dev-dependencies]
